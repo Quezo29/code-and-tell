@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Repaso. · Code &amp; Tell</title>
+    <style>
+      :root {
+        --papel: #f2ecdf;
+        --panel: #fbf8f1;
+        --tinta: #22262e;
+        --suave: #5f636c;
+        --linea: #d8cfbd;
+        --acento: #b4451f;
+        --acento-suave: #f0d9cc;
+        --ok: #2e6b4f;
+        --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+        --mono: "Cascadia Code", Consolas, monospace;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--papel);
+        color: var(--tinta);
+        font-family: var(--sans);
+        overflow: hidden;
+      }
+
+      .slide {
+        display: none;
+        min-height: 100vh;
+        padding: 7vh 7vw 10vh;
+        align-items: center;
+        background-image: radial-gradient(rgba(34, 38, 46, 0.05) 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+
+      .slide.activa { display: flex; }
+
+      .marco {
+        width: 100%;
+        max-width: 1080px;
+        margin: 0 auto;
+      }
+
+      .sobre {
+        margin: 0 0 1rem;
+        font-family: var(--mono);
+        font-size: clamp(0.6rem, 1.2vw, 0.78rem);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--acento);
+      }
+
+      h1 {
+        margin: 0;
+        font-family: var(--serif);
+        font-weight: 600;
+        font-size: clamp(2.1rem, 5.2vw, 4.3rem);
+        line-height: 1.03;
+        letter-spacing: -0.03em;
+      }
+
+      h2 {
+        margin: 0 0 1.4rem;
+        font-family: var(--serif);
+        font-weight: 600;
+        font-size: clamp(1.7rem, 3.6vw, 3rem);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+      }
+
+      p {
+        margin: 0.9rem 0 0;
+        max-width: 64ch;
+        font-size: clamp(0.95rem, 1.75vw, 1.28rem);
+        line-height: 1.6;
+        color: var(--suave);
+      }
+
+      strong { color: var(--tinta); }
+
+      .punto { color: var(--acento); }
+
+      .tesis {
+        margin-top: 1.6rem;
+        padding-left: 1.1rem;
+        border-left: 3px solid var(--acento);
+        font-family: var(--serif);
+        font-size: clamp(1.2rem, 2.6vw, 1.9rem);
+        line-height: 1.35;
+        color: var(--tinta);
+        max-width: 30ch;
+      }
+
+      .columnas {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(1.2rem, 3vw, 2.5rem);
+        margin-top: 2rem;
+        align-items: start;
+      }
+
+      .tarjeta {
+        border: 1px solid var(--linea);
+        border-radius: 14px;
+        background: var(--panel);
+        padding: clamp(1rem, 2.2vw, 1.6rem);
+      }
+
+      .tarjeta h3 {
+        margin: 0 0 0.5rem;
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--acento);
+      }
+
+      .tarjeta p {
+        margin: 0;
+        font-size: clamp(0.82rem, 1.4vw, 1rem);
+      }
+
+      ul.limpia {
+        margin: 1.2rem 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 0.7rem;
+      }
+
+      ul.limpia li {
+        display: flex;
+        gap: 0.7rem;
+        align-items: baseline;
+        font-size: clamp(0.9rem, 1.6vw, 1.12rem);
+        color: var(--suave);
+      }
+
+      ul.limpia li span {
+        flex-shrink: 0;
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        color: var(--acento);
+      }
+
+      .diagrama {
+        display: grid;
+        gap: 0.55rem;
+        margin-top: 1.8rem;
+      }
+
+      .nodo {
+        border: 1px solid var(--linea);
+        border-radius: 10px;
+        background: var(--panel);
+        padding: 0.7rem 1rem;
+        text-align: center;
+        font-size: clamp(0.82rem, 1.5vw, 1rem);
+      }
+
+      .nodo--tinta {
+        background: var(--tinta);
+        border-color: var(--tinta);
+        color: var(--papel);
+      }
+
+      .nodo small {
+        display: block;
+        margin-top: 0.15rem;
+        font-family: var(--mono);
+        font-size: 0.64rem;
+        color: var(--suave);
+      }
+
+      .nodo--tinta small { color: #b9b4a9; }
+
+      .flecha {
+        text-align: center;
+        font-size: 0.9rem;
+        color: var(--acento);
+        line-height: 1;
+      }
+
+      .dos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.55rem;
+      }
+
+      .nodo--ok { border-color: #bcd8c7; background: #e9f2ec; }
+      .nodo--alerta { border-color: #e2b7a5; background: var(--acento-suave); }
+
+      pre {
+        margin: 1.4rem 0 0;
+        padding: clamp(0.9rem, 2vw, 1.35rem);
+        overflow: auto;
+        border: 1px solid #3a3f49;
+        border-radius: 12px;
+        background: #22262e;
+        color: #eee9dd;
+        font-family: var(--mono);
+        font-size: clamp(0.65rem, 1.25vw, 0.86rem);
+        line-height: 1.65;
+        tab-size: 2;
+      }
+
+      pre .c { color: #98917f; }
+      pre .k { color: #e4a07c; }
+      pre .s { color: #b7d3ae; }
+      pre .f { color: #e8cd8a; }
+
+      .nota-pie {
+        margin-top: 1.2rem;
+        font-family: var(--mono);
+        font-size: clamp(0.6rem, 1.1vw, 0.75rem);
+        letter-spacing: 0.04em;
+        color: var(--acento);
+      }
+
+      .evidencia {
+        display: flex;
+        gap: clamp(1rem, 2.5vw, 2rem);
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 1.8rem;
+      }
+
+      .nota {
+        font-family: var(--serif);
+        font-size: clamp(2.6rem, 6vw, 4.6rem);
+        line-height: 1;
+        font-weight: 600;
+        color: var(--ok);
+      }
+
+      .evidencia p {
+        margin: 0;
+        max-width: 34ch;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-top: 1.3rem;
+      }
+
+      .chip {
+        padding: 0.25rem 0.65rem;
+        border: 1px solid var(--linea);
+        border-radius: 999px;
+        font-family: var(--mono);
+        font-size: clamp(0.58rem, 1.05vw, 0.72rem);
+        color: var(--suave);
+      }
+
+      .chip--ok { color: var(--ok); border-color: #bcd8c7; background: #e9f2ec; }
+
+      /* Navegación */
+      .barra {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background: var(--acento);
+        transition: width 220ms ease;
+        z-index: 20;
+      }
+
+      .nav {
+        position: fixed;
+        right: 1.4rem;
+        bottom: 1.2rem;
+        display: flex;
+        gap: 0.45rem;
+        align-items: center;
+        z-index: 20;
+      }
+
+      .nav button {
+        width: 2.3rem;
+        height: 2.3rem;
+        border: 1px solid var(--linea);
+        border-radius: 50%;
+        background: var(--panel);
+        color: var(--tinta);
+        font-size: 1rem;
+        cursor: pointer;
+        transition: border-color 130ms ease;
+      }
+
+      .nav button:hover { border-color: var(--tinta); }
+      .nav button:disabled { opacity: 0.35; cursor: default; }
+
+      .contador {
+        position: fixed;
+        left: 1.5rem;
+        bottom: 1.5rem;
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        color: var(--suave);
+        z-index: 20;
+      }
+
+      .ayuda {
+        position: fixed;
+        right: 1.4rem;
+        top: 1rem;
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.08em;
+        color: var(--suave);
+        opacity: 0.75;
+      }
+
+      :focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+      @media (max-width: 760px) {
+        .columnas, .dos { grid-template-columns: 1fr; }
+        .slide { padding-top: 5vh; }
+        .ayuda { display: none; }
+      }
+
+      @media print {
+        body { overflow: visible; background: #fff; }
+        .slide {
+          display: flex !important;
+          page-break-after: always;
+          min-height: 100vh;
+          background: #fff;
+        }
+        .nav, .contador, .ayuda, .barra { display: none !important; }
+        pre { white-space: pre-wrap; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="barra" id="barra"></div>
+    <p class="ayuda">← → para navegar · F11 pantalla completa</p>
+
+    <section class="slide activa">
+      <div class="marco">
+        <p class="sobre">Code &amp; Tell · Desarrollo Web 3 · Stack MERN</p>
+        <h1>repaso<span class="punto">.</span></h1>
+        <p class="tesis">La IA propone.<br />El servidor decide.</p>
+        <p>
+          Pega apuntes. Recibe un quiz. Responde. El servidor califica.
+          <br />
+          <strong>[Tu nombre] · 9 de diciembre de 2026</strong>
+        </p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="marco">
+        <p class="sobre">01 · el problema</p>
+        <h2>Leer apuntes es pasivo.<br />Escribir preguntas toma tiempo.</h2>
+        <p>
+          <strong>Repaso.</strong> convierte un texto de clase en un quiz de opción
+          múltiple, lo muestra en React y califica cada intento en Express.
+        </p>
+        <div class="columnas">
+          <div class="tarjeta">
+            <h3>El flujo</h3>
+            <p>Apuntes → preguntas → respuestas → puntaje con explicaciones.</p>
+          </div>
+          <div class="tarjeta">
+            <h3>La tesis</h3>
+            <p>
+              La salida de un modelo es <strong>entrada no confiable</strong>: se valida,
+              se contrasta y nunca se envía al cliente lo que no debe ver.
+            </p>
+          </div>
+        </div>
+        <div class="chips">
+          <span class="chip">React 19</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">Node + Express</span>
+          <span class="chip">MongoDB opcional</span>
+          <span class="chip">IA opcional</span>
+          <span class="chip">Vitest + Supertest</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="marco">
+        <p class="sobre">02 · demo</p>
+        <h2>De apuntes a puntaje<br />en menos de un minuto.</h2>
+        <ul class="limpia">
+          <li><span>01</span> «Usar apuntes de ejemplo» y elegir 5 preguntas.</li>
+          <li><span>02</span> Generar el quiz y responder, con un error a propósito.</li>
+          <li><span>03</span> Calificar: puntaje, respuesta correcta y explicación.</li>
+          <li><span>04</span> Señalar la cabecera: IA local, memoria, sin configuración.</li>
+        </ul>
+        <p class="nota-pie">
+          Si la red falla: video de respaldo · la demo no depende de una API externa.
+        </p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="marco">
+        <p class="sobre">03 · arquitectura</p>
+        <h2>Tres capas, dos adaptadores,<br />un solo contrato.</h2>
+        <div class="diagrama">
+          <div class="nodo nodo--tinta">React + Vite<small>formulario · quiz · resultados</small></div>
+          <div class="flecha">↓ POST /api/quizzes</div>
+          <div class="nodo nodo--tinta">Express + TypeScript<small>validación · generación · calificación</small></div>
+          <div class="dos">
+            <div class="nodo nodo--alerta">Modelo de IA<small>JSON estricto · opcional</small></div>
+            <div class="nodo nodo--ok">Generador local<small>fallback determinista</small></div>
+          </div>
+          <div class="flecha">↓</div>
+          <div class="dos">
+            <div class="nodo">Memoria<small>demo sin configuración</small></div>
+            <div class="nodo">MongoDB / Mongoose<small>persistencia real</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="marco">
+        <p class="sobre">04 · decisión de diseño</p>
+        <h2>Las soluciones no viajan al navegador.</h2>
+        <pre><code><span class="c">// quiz/servicio.ts</span>
+<span class="k">export function</span> <span class="f">aQuizPublico</span>(quiz: QuizInterno): QuizPublico {
+  <span class="k">return</span> {
+    id: quiz.id,
+    tema: quiz.tema,
+    cantidad: quiz.preguntas.length,
+    preguntas: quiz.preguntas.<span class="f">map</span>(({ id, enunciado, opciones }) => ({
+      id, enunciado, opciones,
+    })),
+    fuente: quiz.fuente,
+    creadoEn: quiz.creadoEn,
+    mejorPuntaje: quiz.mejorPuntaje,
+  };
+  <span class="c">// indiceCorrecto y explicacion se quedan en el servidor</span>
+}</code></pre>
+        <p class="nota-pie">
+          El cliente puede inspeccionar la red. No puede leer lo que no recibe.
+        </p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="marco">
+        <p class="sobre">05 · decisión de diseño</p>
+        <h2>La IA es una dependencia,<br />no la autoridad.</h2>
+        <pre><code><span class="k">if</span> (efectivo === <span class="s">"local"</span>) <span class="k">return</span> { preguntas: <span class="f">generarLocal</span>(entrada), fuente: <span class="s">"local"</span> };
+
+<span class="k">try</span> {
+  <span class="k">const</span> preguntas = <span class="k">await</span> <span class="f">generarConModelo</span>(entrada);
+  <span class="k">return</span> { preguntas, fuente: <span class="s">"modelo"</span> };
+} <span class="k">catch</span> (error) {
+  console.warn(<span class="s">"modelo no disponible, uso el generador local"</span>);
+  <span class="k">return</span> { preguntas: <span class="f">generarLocal</span>(entrada), fuente: <span class="s">"local"</span> };
+}</code></pre>
+        <div class="columnas">
+          <div class="tarjeta">
+            <h3>Del modelo solo aceptamos</h3>
+            <p>3+ preguntas · 4 opciones únicas · índice 0–3 · explicación</p>
+          </div>
+          <div class="tarjeta">
+            <h3>Si falla</h3>
+            <p>Error HTTP, timeout o JSON roto → fallback local. La demo sigue.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="marco">
+        <p class="sobre">06 · evidencia y cierre</p>
+        <h2>Primero el criterio,<br />después el código.</h2>
+        <div class="evidencia">
+          <div class="nota">13/13</div>
+          <p>
+            pruebas con <strong>Vitest + Supertest</strong>, sin servicios externos.
+            Cada criterio de aceptación está ligado a una prueba.
+          </p>
+        </div>
+        <div class="chips">
+          <span class="chip chip--ok">CA-01 generar</span>
+          <span class="chip chip--ok">CA-02 validar</span>
+          <span class="chip chip--ok">CA-03 calificar</span>
+          <span class="chip chip--ok">CA-04 inexistentes</span>
+          <span class="chip chip--ok">CA-05 fallback</span>
+        </div>
+        <p class="tesis">
+          Una app con IA no es un prompt: es una arquitectura que decide qué confía,
+          qué valida y qué nunca muestra.
+        </p>
+        <p class="nota-pie">Gracias. ¿Preguntas?</p>
+      </div>
+    </section>
+
+    <p class="contador" id="contador">01 / 07</p>
+    <div class="nav">
+      <button type="button" id="anterior" aria-label="Diapositiva anterior">←</button>
+      <button type="button" id="siguiente" aria-label="Diapositiva siguiente">→</button>
+    </div>
+
+    <script>
+      const slides = [...document.querySelectorAll(".slide")];
+      const contador = document.getElementById("contador");
+      const barra = document.getElementById("barra");
+      const anterior = document.getElementById("anterior");
+      const siguiente = document.getElementById("siguiente");
+      let actual = 0;
+
+      function pintar() {
+        slides.forEach((slide, indice) => slide.classList.toggle("activa", indice === actual));
+        contador.textContent = `${String(actual + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+        barra.style.width = `${((actual + 1) / slides.length) * 100}%`;
+        anterior.disabled = actual === 0;
+        siguiente.disabled = actual === slides.length - 1;
+        try {
+          history.replaceState(null, "", `#${actual + 1}`);
+        } catch {
+          // Al abrir el archivo directamente algunos navegadores bloquean la URL.
+        }
+      }
+
+      function ir(paso) {
+        actual = Math.max(0, Math.min(slides.length - 1, paso));
+        pintar();
+      }
+
+      anterior.addEventListener("click", () => ir(actual - 1));
+      siguiente.addEventListener("click", () => ir(actual + 1));
+
+      window.addEventListener("keydown", (evento) => {
+        if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(evento.key)) {
+          evento.preventDefault();
+          ir(actual + 1);
+        }
+        if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(evento.key)) {
+          evento.preventDefault();
+          ir(actual - 1);
+        }
+        if (evento.key === "Home") ir(0);
+        if (evento.key === "End") ir(slides.length - 1);
+      });
+
+      const inicial = Number(location.hash.replace("#", "")) - 1;
+      if (Number.isInteger(inicial) && inicial >= 0 && inicial < slides.length) actual = inicial;
+      pintar();
+    </script>
+  </body>
+</html>
