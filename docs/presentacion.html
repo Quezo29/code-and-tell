@@ -4,19 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Repaso. · Code &amp; Tell</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Zalando+Sans+Expanded:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
-        --papel: #f2ecdf;
-        --panel: #fbf8f1;
-        --tinta: #22262e;
-        --suave: #5f636c;
-        --linea: #d8cfbd;
-        --acento: #b4451f;
-        --acento-suave: #f0d9cc;
-        --ok: #2e6b4f;
-        --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-        --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
-        --mono: "Cascadia Code", Consolas, monospace;
+        --papel: #ffffff;
+        --panel: #ffffff;
+        --tinta: #1e1e1e;
+        --suave: #5f6368;
+        --linea: #dcdcdc;
+        --acento: #e11b22;
+        --acento-suave: #fbe9ea;
+        --ok: #237a4a;
+        --serif: "Zalando Sans Expanded", "Segoe UI", sans-serif;
+        --sans: "Lato", "Segoe UI", sans-serif;
+        --mono: "Zalando Sans Expanded", "Segoe UI", sans-serif;
       }
 
       * { box-sizing: border-box; }
@@ -34,11 +40,44 @@
         min-height: 100vh;
         padding: 7vh 7vw 10vh;
         align-items: center;
-        background-image: radial-gradient(rgba(34, 38, 46, 0.05) 1px, transparent 1px);
-        background-size: 24px 24px;
+        background: var(--papel);
       }
 
       .slide.activa { display: flex; }
+
+      .slide--portada {
+        position: relative;
+        overflow: hidden;
+        background: var(--tinta);
+        color: #fff;
+      }
+
+      .slide--portada::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(
+            118deg,
+            transparent 58%,
+            rgba(225, 27, 34, 0.18) 58%,
+            rgba(225, 27, 34, 0.18) 74%,
+            transparent 74%
+          ),
+          radial-gradient(70% 90% at 92% 120%, rgba(225, 27, 34, 0.4), transparent 60%);
+      }
+
+      .slide--portada .marco {
+        position: relative;
+        z-index: 1;
+      }
+
+      .slide--portada .sobre { color: #ff8b90; }
+      .slide--portada .tesis { color: #fff; border-left-color: var(--acento); }
+      .slide--portada p { color: rgba(255, 255, 255, 0.7); }
+      .slide--portada strong { color: #fff; }
+      .slide--portada h1 { font-size: clamp(3.4rem, 8vw, 6.5rem); }
 
       .marco {
         width: 100%;
@@ -106,7 +145,8 @@
 
       .tarjeta {
         border: 1px solid var(--linea);
-        border-radius: 14px;
+        border-top: 3px solid var(--acento);
+        border-radius: 0;
         background: var(--panel);
         padding: clamp(1rem, 2.2vw, 1.6rem);
       }
@@ -156,7 +196,7 @@
 
       .nodo {
         border: 1px solid var(--linea);
-        border-radius: 10px;
+        border-radius: 0;
         background: var(--panel);
         padding: 0.7rem 1rem;
         text-align: center;
@@ -200,10 +240,10 @@
         padding: clamp(0.9rem, 2vw, 1.35rem);
         overflow: auto;
         border: 1px solid #3a3f49;
-        border-radius: 12px;
+        border-radius: 0;
         background: #22262e;
         color: #eee9dd;
-        font-family: var(--mono);
+        font-family: "Cascadia Code", Consolas, monospace;
         font-size: clamp(0.65rem, 1.25vw, 0.86rem);
         line-height: 1.65;
         tab-size: 2;
@@ -254,8 +294,10 @@
         padding: 0.25rem 0.65rem;
         border: 1px solid var(--linea);
         border-radius: 999px;
-        font-family: var(--mono);
-        font-size: clamp(0.58rem, 1.05vw, 0.72rem);
+        font-family: var(--sans);
+        font-size: clamp(0.58rem, 1.05vw, 0.7rem);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
         color: var(--suave);
       }
 
@@ -301,22 +343,31 @@
         position: fixed;
         left: 1.5rem;
         bottom: 1.5rem;
+        z-index: 20;
+        padding: 0.32rem 0.7rem;
+        border: 1px solid var(--linea);
+        border-radius: 61px;
+        background: rgba(255, 255, 255, 0.92);
         font-family: var(--mono);
-        font-size: 0.7rem;
+        font-size: 0.62rem;
         letter-spacing: 0.12em;
         color: var(--suave);
-        z-index: 20;
       }
 
       .ayuda {
         position: fixed;
         right: 1.4rem;
         top: 1rem;
-        font-family: var(--mono);
+        z-index: 20;
+        padding: 0.28rem 0.65rem;
+        border: 1px solid var(--linea);
+        border-radius: 61px;
+        background: rgba(255, 255, 255, 0.92);
+        font-family: var(--sans);
         font-size: 0.6rem;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.06em;
         color: var(--suave);
-        opacity: 0.75;
+        opacity: 0.9;
       }
 
       :focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
@@ -344,7 +395,7 @@
     <div class="barra" id="barra"></div>
     <p class="ayuda">← → para navegar · F11 pantalla completa</p>
 
-    <section class="slide activa">
+    <section class="slide slide--portada activa">
       <div class="marco">
         <p class="sobre">Code &amp; Tell · Desarrollo Web 3 · Stack MERN</p>
         <h1>repaso<span class="punto">.</span></h1>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Cabecera } from "./components/Cabecera";
 import { FormularioApuntes } from "./components/FormularioApuntes";
+import { Hero } from "./components/Hero";
 import { Historial } from "./components/Historial";
 import { VistaQuiz } from "./components/VistaQuiz";
 import { VistaResultado } from "./components/VistaResultado";
@@ -51,6 +52,12 @@ export default function App() {
       .catch(() => setSalud(null));
     void cargarHistorial();
   }, [cargarHistorial]);
+
+  // Cada pantalla nueva empieza arriba: el formulario vive al final de la página
+  // y, sin esto, el quiz aparecía a mitad de scroll.
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [pantalla]);
 
   async function manejarGenerar(entrada: EntradaQuiz) {
     setGenerando(true);
@@ -109,7 +116,13 @@ export default function App() {
 
   return (
     <div className="app">
-      <Cabecera salud={salud} onInicio={volverAlInicio} />
+      <Cabecera
+        salud={salud}
+        enInicio={pantalla.tipo === "inicio"}
+        onInicio={volverAlInicio}
+      />
+
+      {pantalla.tipo === "inicio" && <Hero />}
 
       <main className="contenido">
         <section className="principal" aria-label="Flujo de repaso">
@@ -154,8 +167,8 @@ export default function App() {
 
       <footer className="pie">
         <p>
-          <strong>repaso.</strong> · Code &amp; Tell · el servidor guarda las respuestas,
-          califica y no las envía al navegador.
+          <strong>repaso.</strong> · Proyecto académico de Code &amp; Tell · USFQ ·
+          las respuestas correctas se quedan en el servidor.
         </p>
       </footer>
     </div>

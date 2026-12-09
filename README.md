@@ -180,6 +180,10 @@ D2L. El guion con tiempos, demo paso a paso y preguntas probables está en
    está detrás. Es la separación de capas del curso aplicada a una app nueva.
 4. **Modo local honesto.** `/api/salud` y la cabecera muestran qué generador está
    activo. Si no hay clave, se dice `local`; no se finge IA.
+5. **Lenguaje visual USFQ.** La interfaz toma la paleta rojo `#E11B22` y carbón
+   `#1E1E1E`, la tipografía Lato + Zalando Sans Expanded y los botones tipo píldora
+   del sitio de la universidad. Es un homenaje visual para el curso: no usa logos ni
+   activos de la USFQ.
 
 ---
 

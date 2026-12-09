@@ -33,12 +33,10 @@ export function FormularioApuntes({ generando, onGenerar, onVerHistorial }: Prop
   }
 
   return (
-    <article className="panel">
+    <article className="panel" id="crear">
       <p className="sobrelinea">paso 1 · tus apuntes</p>
       <h1 className="titulo">
-        Convierte tus apuntes
-        <br />
-        en un quiz<span className="punto">.</span>
+        Crea tu quiz<span className="punto">.</span>
       </h1>
       <p className="entradilla">
         Pega un texto de clase, elige cuántas preguntas quieres y responde. El servidor
