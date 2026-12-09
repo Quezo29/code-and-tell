@@ -14,6 +14,9 @@ La tesis del proyecto: **la salida de un modelo es entrada no confiable**. La IA
 propone, el servidor valida y decide. Las respuestas correctas nunca llegan al
 navegador antes de calificar.
 
+> Notas de estudio, mapa al curso y respuestas largas para preguntas:
+> [`docs/notas-presentacion.md`](docs/notas-presentacion.md).
+
 ---
 
 ## Lo que se puede mostrar en 5 minutos
@@ -150,10 +153,11 @@ code-and-tell/
 │       ├── middlewares/    # requestId, logger, manejo de errores
 │       └── __tests__/      # 13 pruebas con Vitest + Supertest
 └── docs/
-    ├── especificacion.md   # Criterios de aceptación (Given/When/Then)
-    ├── presentacion.md     # Guion de 6 minutos + checklist
-    ├── presentacion.html   # Diapositivas listas para presentar (abrir en el navegador)
-    └── peticiones.http     # Solicitudes de ejemplo para probar la API
+    ├── especificacion.md      # Criterios de aceptación (Given/When/Then)
+    ├── notas-presentacion.md  # Notas de estudio, mapa al curso y Q&A
+    ├── presentacion.md        # Guion de 5:45 + checklist
+    ├── presentacion.html      # Diapositivas listas para presentar (abrir en el navegador)
+    └── peticiones.http        # Solicitudes de ejemplo para probar la API
 ```
 
 ### Presentar
@@ -161,7 +165,8 @@ code-and-tell/
 Abre `docs/presentacion.html` en el navegador y pulsa **F11**. Se navega con las
 flechas; se imprime o exporta a PDF desde el mismo navegador (Ctrl + P) para subirlo a
 D2L. El guion con tiempos, demo paso a paso y preguntas probables está en
-`docs/presentacion.md`.
+`docs/presentacion.md`; las notas de estudio y las respuestas largas, en
+`docs/notas-presentacion.md`.
 
 ---
 

@@ -9,8 +9,9 @@
 
 ## Antes de entrar
 
-- [ ] `cd code-and-tell && npm run demo` y abrir http://localhost:3000.
-- [ ] Verificar la cabecera: «API en línea · IA: local · memoria».
+- [ ] `cd code-and-tell` y `npm run demo`; abrir http://localhost:3000.
+- [ ] Verificar la cabecera: «API en línea · IA: modelo · memoria» (con Groq) o
+      «IA: local» (sin clave).
 - [ ] `npm test` en verde (13/13) por si preguntan; no hace falta mostrarlo salvo en
       la diapositiva de evidencia.
 - [ ] Cerrar pestañas, silenciar notificaciones, zoom del navegador al 110 %.
@@ -43,7 +44,7 @@ Deja 2 minutos de margen para preguntas. No llenes los 8: el límite se castiga.
 
 > # repaso.
 > ### La IA propone, el servidor decide.
-> Code & Tell · [Tu nombre] · Desarrollo Web 3 · 9 dic 2026
+> Code & Tell · Ricardo Quezada · Desarrollo Web 3 · 9 dic 2026
 
 **Di**
 
@@ -84,12 +85,12 @@ Deja 2 minutos de margen para preguntas. No llenes los 8: el límite se castiga.
 
 **Guion exacto de la demo**
 
-1. Señala la cabecera: «API en línea, IA local, memoria. No hay clave ni base de datos:
-   la demo corre en cualquier laptop».
+1. Señala la cabecera: «API en línea, IA modelo o local, memoria. El modelo está
+   configurado, pero la app no depende de él: si falla, cae al generador local».
 2. Clic en **Usar apuntes de ejemplo**. Muestra el tema y los apuntes cargados.
-3. Deja 5 preguntas y pulsa **Generar quiz**. Mientras carga: «el servidor está
-   convirtiendo las ideas en preguntas de completar; si hubiera un modelo, él las
-   propondría».
+3. Deja 5 preguntas y pulsa **Generar quiz**. Mientras carga: «el servidor manda los
+   apuntes al modelo con un prompt que exige JSON; si no responde, arma preguntas
+   locales de completar».
 4. Responde rápido, con una respuesta incorrecta a propósito. No leas todas en voz
    alta: «respondo cinco y envío».
 5. Pulsa **Calificar respuestas**. Muestra el puntaje, la respuesta correcta y la
@@ -227,7 +228,7 @@ El prompt lo limita a los apuntes, pero la validación actual es estructural, no
 semántica: verifico forma, cantidad, unicidad e índices. La verdad de la explicación
 todavía requiere revisión humana. Es una limitación que reconocería en la demo.
 
-**¿Por qué no usaste el SDK de OpenAI?**
+**¿Por qué no usaste el SDK del proveedor?**
 `fetch` nativo basta. Con `AI_BASE_URL` funciona con cualquier proveedor compatible y
 no agrego una dependencia para una sola llamada.
 
@@ -236,12 +237,13 @@ no agrego una dependencia para una sola llamada.
 la demo no dependa de internet; con la cadena de Atlas, quizzes e intentos persisten.
 
 **¿Esto se puede hacer trampa?**
-El cliente no recibe soluciones. Alguien podría llamar a la API muchas veces, pero no
-obtiene las respuestas sin enviar un intento, y cada intento se registra. En
-producción agregaría autenticación y rate limiting.
+El cliente no recibe soluciones antes de calificar. Para verlas hay que enviar un
+intento, y el intento queda registrado; con ese feedback se pueden aprender las
+respuestas y reintentar. El diseño evita la fuga pasiva, no el abuso activo. En
+producción agregaría autenticación, rate limiting y cuotas.
 
 **¿Cuánto cuesta la IA?**
-Es opcional. La demo corre en modo local sin costo. Con un modelo, cada quiz son 3–8
+Es opcional. La demo puede correr en modo local sin costo; con Groq, cada quiz son 3–8
 preguntas en una sola llamada corta.
 
 **¿Usaste IA para programar?**
